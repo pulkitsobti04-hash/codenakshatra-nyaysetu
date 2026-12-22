@@ -1,203 +1,75 @@
+<div align="center">
+
 # NyaySetu
 
-NyaySetu is a beginner-friendly legal access web project for India. It includes a frontend demo for legal questions, document generation, legal text simplification, student review workflows, and lawyer discovery. It also includes a simple Node.js, Express, and SQLite backend for storing users, lawyers, legal queries, and reviews.
+**Accessible Legal AI & Civic-Tech Platform for India**
 
-## Live Demo
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-000000?style=for-the-badge&logo=github&logoColor=white)](https://pulkitsobti04-hash.github.io/codenakshatra-nyaysetu/)
+[![Hackathon](https://img.shields.io/badge/Code%20Nakshatra%20II-Top%2010%20National-10b981?style=for-the-badge)](#overview)
+[![Node.js](https://img.shields.io/badge/Backend-Express%20%2B%20SQLite-339933?style=for-the-badge&logo=node.js&logoColor=white)](#architecture)
 
-```text
-https://pulkitsobti04-hash.github.io/codenakshatra-nyaysetu/
-```
+*Built for **Code Nakshatra II (Top 10 Nationally)** — a multilingual civic-tech web platform bridging everyday citizens, law students, and verified advocates through plain-language legal guidance, document drafting, and case workflows.*
 
-## Folder Structure
+</div>
 
-```text
-NyaySetu/
-|-- Frontend/
-|   |-- index.html
-|   |-- pages/
-|   |-- assets/
-|       |-- css/
-|       |   `-- styles.css
-|       |-- js/
-|       |   |-- app.js
-|       |   `-- translations.js
-|       |-- images/
-|       `-- fonts/
-|-- backend/
-|   |-- server.js
-|   |-- routes/
-|   |-- controllers/
-|   |-- models/
-|   `-- config/
-|-- database/
-|   `-- schema.sql
-|-- index.html
-|-- README.md
-|-- package.json
-`-- .gitignore
-```
+---
 
-## What Was Cleaned
+## Overview
 
-- Main frontend file moved to `Frontend/index.html`.
-- CSS moved to `Frontend/assets/css/styles.css`.
-- JavaScript moved to `Frontend/assets/js/app.js`.
-- Translation file moved to `Frontend/assets/js/translations.js`.
-- Root `index.html` opens the frontend for GitHub Pages.
-- SQL schema moved to `database/schema.sql`.
-- Backend code organized into `routes`, `controllers`, `models`, and `config`.
-- Duplicate root files were removed, including old root HTML, old `css/`, old `js/`, and duplicate backend package files.
+Legal jargon, procedural complexity, and language barriers make basic legal awareness inaccessible for millions of citizens across India. **NyaySetu** addresses this gap with a clean multilingual web interface backed by a modular **Node.js + Express + SQLite** REST API.
 
-## Frontend
+---
 
-Open this file in a browser:
+## Key Features
+
+- **Interactive Legal Q&A:** Guided legal query intake designed for everyday Indian statutory and civic questions.
+- **Legal Text Simplification:** Converts dense legal notices, clauses, and agreements into plain, actionable language.
+- **Document Generation Workflows:** Structured legal draft templates ready for citizen review and adaptation.
+- **Multilingual Accessibility:** Client-side localization engine (`Frontend/assets/js/translations.js`) for inclusive access across languages.
+- **Student Review & Lawyer Discovery:** Connects citizen queries with law-student review queues and a searchable advocate directory.
+
+---
+
+## Architecture
 
 ```text
-Frontend/index.html
+codenakshatra-nyaysetu/
+├── index.html                        # Root redirect entry point for GitHub Pages
+├── Frontend/
+│   ├── index.html                    # Main NyaySetu web application
+│   └── assets/
+│       ├── css/styles.css            # Responsive UI styling
+│       └── js/
+│           ├── app.js                # Core interactive workflows & API integration
+│           └── translations.js       # Multilingual string catalog
+├── backend/
+│   ├── server.js                     # Express application entry point
+│   ├── config/database.js            # SQLite connection configuration
+│   ├── models/db.js                  # Database bootstrap & query helpers
+│   ├── routes/                       # healthRoutes, userRoutes, lawyerRoutes, queryRoutes, reviewRoutes
+│   └── controllers/                  # Modular request handlers & response helpers
+├── database/
+│   └── schema.sql                    # Relational schema for users, lawyers, queries & reviews
+└── package.json
 ```
 
-The frontend is still a static HTML, CSS, and JavaScript app. It keeps the existing NyaySetu UI and features.
+---
 
-## Backend
-
-The backend uses:
-
-- Node.js
-- Express
-- SQLite
-
-Install dependencies from the project root:
+## Local Setup
 
 ```bash
+git clone https://github.com/pulkitsobti04-hash/codenakshatra-nyaysetu.git
+cd codenakshatra-nyaysetu
+
 npm install
-```
-
-Start the backend:
-
-```bash
 npm start
 ```
 
-The API runs at:
+- **Backend API:** Starts via `node backend/server.js` with SQLite persistence initialized from `database/schema.sql`.
+- **Static Frontend Demo:** Open `Frontend/index.html` locally or visit the live deployment at **[pulkitsobti04-hash.github.io/codenakshatra-nyaysetu](https://pulkitsobti04-hash.github.io/codenakshatra-nyaysetu/)**.
 
-```text
-http://localhost:5000/api
-```
+---
 
-The SQLite database file is created automatically at:
+## Author
 
-```text
-backend/data/nyaysetu.sqlite
-```
-
-## API Routes
-
-```text
-GET  /api/health       Check server and database status
-POST /api/users        Register a general user or student
-GET  /api/users        Fetch registered users
-POST /api/lawyers      Register a lawyer profile
-GET  /api/lawyers      Fetch lawyers
-POST /api/queries      Save a legal query
-GET  /api/queries      Fetch saved queries
-POST /api/reviews      Submit a lawyer review
-GET  /api/reviews      Fetch submitted reviews
-```
-
-## Database
-
-The SQL schema is stored in:
-
-```text
-database/schema.sql
-```
-
-It creates these tables:
-
-- `users`
-- `lawyers`
-- `cases`
-- `reviews`
-
-## Example Requests
-
-Register a student or general user:
-
-```js
-fetch('http://localhost:5000/api/users', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: 'Asha Sharma',
-    email: 'asha@example.com',
-    phone: '+91 98765 43210',
-    role: 'student'
-  })
-});
-```
-
-Register a lawyer:
-
-```js
-fetch('http://localhost:5000/api/lawyers', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: 'Adv. Priya Sharma',
-    email: 'priya@example.com',
-    phone: '+91 98765 43210',
-    qualification: 'LLB',
-    specialization: 'Criminal Law',
-    experience: 8,
-    location: 'Delhi',
-    fees: '1500',
-    bio: 'Handles bail, FIR, and consultation matters.'
-  })
-});
-```
-
-Save a legal query:
-
-```js
-fetch('http://localhost:5000/api/queries', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    user_id: 1,
-    problem_text: 'My landlord is not returning my security deposit.',
-    category: 'Property'
-  })
-});
-```
-
-Submit a review:
-
-```js
-fetch('http://localhost:5000/api/reviews', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    lawyer_id: 1,
-    user_id: 1,
-    rating: 5,
-    review_text: 'Clear advice and fast response.'
-  })
-});
-```
-
-## Main Features
-
-- AI-style legal question flow.
-- Role-based get started page.
-- Join as Student form.
-- Join as Lawyer form.
-- Lawyer dashboard and lead view.
-- Document generator.
-- Legal text simplifier.
-- English/Hindi translation support.
-- Dark and bright mode UI.
-- Basic backend storage for users, lawyers, queries, and reviews.
-
-## Notes
-
-This is a project demo and learning build. NyaySetu is not a law firm, and the app does not provide official legal advice. Users should consult a qualified advocate for specific legal matters.
+**Pulkit Sobti** · [Portfolio](https://pulkit-sobti.vercel.app) · [GitHub](https://github.com/pulkitsobti04-hash)
