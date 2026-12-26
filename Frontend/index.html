@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>NyaySetu — AI-Powered Legal Access for India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="stylesheet" href="assets/css/styles.css"/>
 </head>
@@ -59,74 +60,82 @@
 <div id="page-home" class="page active">
   <!-- Hero -->
   <section class="home-hero">
-    <div class="home-hero-inner">
-    <div class="home-eyebrow">
-      AI-Powered <span>·</span> Legal Access <span>·</span> India
-    </div>
-    <h1 class="home-h1">
-      <span class="home-h1-line">Justice</span>
-      <span class="home-h1-line">should not depend</span>
-      <span class="home-h1-line">on <em>who you know.</em></span>
-    </h1>
-    <p class="home-sub">NyaySetu bridges the gap between people and the law. Ask legal questions in plain language — English, Hindi, or any language — powered by AI.</p>
-    <div class="home-actions">
-      <button class="btn-hero-primary hero-ask" onclick="showPage('chat')">Ask a Question</button>
-      <button class="btn-hero-ghost hero-start" onclick="openLoginRole('seeker')">Get Started</button>
-    </div>
-    <div class="home-trust">
-      <span>🔒 No signup required</span>
-      <span>Hindi, Urdu &amp; more languages</span>
-      <span>12,400+ queries resolved</span>
-    </div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="home-container">
+      <div class="home-hero-inner">
+        <div class="home-eyebrow">
+          AI-Powered <span>·</span> Legal Access <span>·</span> India
+        </div>
+        <h1 class="home-h1">
+          <span class="home-h1-line">Justice</span>
+          <span class="home-h1-line">should not depend</span>
+          <span class="home-h1-line">on <em>who you know.</em></span>
+        </h1>
+        <p class="home-sub">NyaySetu bridges the gap between people and the law. Ask legal questions in plain language — English, Hindi, Urdu, or any Indian language — powered by AI, reviewed by law students and professionals.</p>
+        <div class="home-actions">
+          <button class="btn-hero-primary hero-ask" onclick="showPage('chat')">Start for Free →</button>
+          <button class="btn-hero-ghost hero-start" onclick="document.getElementById('how')?.scrollIntoView({behavior:'smooth'})">How It Works</button>
+        </div>
+        <div class="home-trust">
+          <span>🔒 No signup required</span>
+          <span>Hindi, Urdu &amp; more Indian languages</span>
+          <span>12,400+ queries resolved</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Stats -->
   <div class="stats-bar">
-    <div class="stat-item"><div class="stat-num">12,400+</div><div class="stat-label">Legal queries resolved</div></div>
-    <div class="stat-item"><div class="stat-num">840+</div><div class="stat-label">Law students onboarded</div></div>
-    <div class="stat-item"><div class="stat-num">3,600+</div><div class="stat-label">Documents generated</div></div>
-    <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">User satisfaction</div></div>
+    <div class="home-container">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-num">12,400<span class="stat-accent">+</span></div><div class="stat-label">Legal queries resolved</div></div>
+        <div class="stat-item"><div class="stat-num">840<span class="stat-accent">+</span></div><div class="stat-label">Law students onboarded</div></div>
+        <div class="stat-item"><div class="stat-num">3,600<span class="stat-accent">+</span></div><div class="stat-label">Documents generated</div></div>
+        <div class="stat-item"><div class="stat-num">98<span class="stat-accent">%</span></div><div class="stat-label">User satisfaction</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- Process -->
-  <div id="how">
-    <div class="section">
+  <section id="how" class="how-section">
+    <div class="home-container">
       <div class="section-label">Process</div>
-      <h2 class="section-h2">A system built for clarity</h2>
-      <p class="section-sub">Every query passes through AI analysis and human review — fast and reliable.</p>
+      <h2 class="section-h2" style="max-width:440px">A system built for clarity</h2>
+      <p class="section-sub" style="max-width:480px">Every query passes through AI analysis and human review — fast and reliable.</p>
       <div class="process-steps">
         <div class="process-step" data-num="1" role="button" tabindex="0" aria-label="Open AI Chat" onclick="openProcessStep('chat')" onkeydown="handleProcessStepKey(event, 'chat')">
           <div class="step-icon">🧑‍💼</div>
           <div class="step-title">You Ask</div>
-          <div class="step-desc">Submit your legal question in English, Hindi, Urdu, or any language. No legal knowledge needed.</div>
-          <div class="step-role">Citizen</div>
+          <div class="step-desc">Submit your legal question in English, Hindi, Urdu, or any Indian language. No legal knowledge needed.</div>
+          <div class="step-role tag-u">Citizen</div>
         </div>
         <div class="process-step" data-num="2" role="button" tabindex="0" aria-label="Open AI Chat" onclick="openProcessStep('chat')" onkeydown="handleProcessStepKey(event, 'chat')">
           <div class="step-icon">🤖</div>
           <div class="step-title">AI Analyses</div>
           <div class="step-desc">Legal AI identifies applicable laws, IPC sections, and precedents instantly.</div>
-          <div class="step-role">NyaySetu AI</div>
+          <div class="step-role tag-a">NyaySetu AI</div>
         </div>
         <div class="process-step" data-num="3" role="button" tabindex="0" aria-label="Open Join as Student" onclick="openProcessStep('student-join')" onkeydown="handleProcessStepKey(event, 'student-join')">
           <div class="step-icon">🎓</div>
           <div class="step-title">Student Reviews</div>
           <div class="step-desc">A verified law student reviews the output and adds professional context.</div>
-          <div class="step-role">Law Student</div>
+          <div class="step-role tag-s">Law Student</div>
         </div>
         <div class="process-step" data-num="4" role="button" tabindex="0" aria-label="Open Join as Lawyer" onclick="openProcessStep('lawyer-join')" onkeydown="handleProcessStepKey(event, 'lawyer-join')">
           <div class="step-icon">⚖️</div>
           <div class="step-title">Lawyer Escalates</div>
           <div class="step-desc">Complex cases routed to licensed advocates — faster and affordable.</div>
-          <div class="step-role">Advocate</div>
+          <div class="step-role tag-l">Advocate</div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Capabilities -->
-  <div class="home-band">
-    <div class="section">
+  <section class="home-band">
+    <div class="home-container">
       <div class="section-label">Capabilities</div>
       <h2 class="section-h2">Every legal need, covered</h2>
       <div class="cap-grid">
@@ -161,21 +170,21 @@
           <div class="cap-card-link">Join as Student →</div>
         </div>
         <div class="cap-card" role="button" tabindex="0" onclick="openProcessStep('lawyer-join')" onkeydown="handleProcessStepKey(event, 'lawyer-join')">
-          <div class="cap-card-icon">⚖</div>
+          <div class="cap-card-icon">⚖️</div>
           <div class="cap-card-title">Lawyer Network</div>
           <div class="cap-card-desc">Advocates can join the NyaySetu network, submit verification details, and receive organized case leads from citizens.</div>
           <div class="cap-card-link">Join as Lawyer →</div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Advantage -->
-  <div class="adv-section">
-    <div class="section">
+  <section class="adv-section">
+    <div class="home-container">
       <div class="section-label">Advantage</div>
       <h2 class="section-h2">Why NyaySetu exists</h2>
-      <p class="section-sub">Traditional legal help is slow, expensive, and inaccessible. We built NyaySetu to change all three.</p>
+      <p class="section-sub" style="max-width:460px">Traditional legal help is slow, expensive, and inaccessible. We built NyaySetu to change all three.</p>
       <div class="adv-list">
         <div class="adv-item">
           <div class="adv-num">01</div>
@@ -203,42 +212,61 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Concerned Persons -->
+  <section class="concerned-section">
+    <div class="home-container">
+      <div class="concerned-card">
+        <div class="concerned-copy">
+          <div class="home-eyebrow-label">For Concerned Persons</div>
+          <h2 class="section-h2">Need legal help? Submit your case here.</h2>
+          <p class="section-sub" style="margin-bottom:0">This section is for people seeking help with a legal problem — not for lawyers joining the platform. Submit your case, request verified review, and get matched with the right advocate.</p>
+        </div>
+        <div class="concerned-actions">
+          <button class="btn-hero-primary" onclick="showPage('citizens')">Submit Your Case</button>
+          <button class="btn-hero-ghost" onclick="openLawyerTab('join')">Join as a Lawyer</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA -->
-  <div class="cta-section">
+  <section class="cta-section">
+    <div class="cta-glow" aria-hidden="true"></div>
     <div class="cta-inner">
-      <h2 class="cta-h2">Your rights matter. Know them.</h2>
+      <div class="home-eyebrow-label cta-eyebrow">Get Started Today</div>
+      <h2 class="cta-h2">Your rights matter.<br/>Know them.</h2>
       <p class="cta-sub">Ask your first legal question for free. No signup required to begin.</p>
       <div class="cta-actions">
-        <button class="btn-hero-primary cta-start-free" onclick="showPage('chat')">Start for Free â†’</button>
-        <button class="btn-hero-ghost hero-start" onclick="openLoginRole('seeker')">Get Started</button>
+        <button class="btn-hero-primary cta-start-free" onclick="showPage('chat')">Start for Free →</button>
         <button class="btn-hero-ghost cta-citizen" onclick="showPage('citizens')">Submit a Case</button>
         <button class="btn-hero-ghost cta-student" onclick="openStudentTab('join')">Join as Student</button>
         <button class="btn-hero-ghost cta-lawyer" onclick="openLawyerTab('join')">Join as Lawyer</button>
       </div>
       <div class="cta-trust">
-        <span>No signup required</span>
-        <span>Hindi, Urdu &amp; more languages</span>
+        <span>No credit card required</span>
+        <span>Hindi &amp; English</span>
         <span>12,400+ queries resolved</span>
       </div>
     </div>
-  </div>
+  </section>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand-block">
-        <div class="footer-brand"><div class="footer-brand-icon">⚖</div> NyaySetu</div>
-        <div class="footer-tagline">AI-Powered Legal Access for India</div>
-      </div>
-      <div class="footer-links">
-        <button class="footer-link" onclick="showPage('about')">About Us</button>
-        <button class="footer-link" onclick="showPage('privacy')">Privacy Policy</button>
-        <button class="footer-link" onclick="showPage('terms')">Terms of Use</button>
-        <button class="footer-link" onclick="showPage('terms')">Legal Disclaimer</button>
+    <div class="home-container">
+      <div class="footer-inner">
+        <div class="footer-brand-block">
+          <div class="footer-brand"><div class="footer-brand-icon">N</div> NyaySetu</div>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="showPage('about')">About Us</button>
+          <button class="footer-link" onclick="showPage('privacy')">Privacy Policy</button>
+          <button class="footer-link" onclick="showPage('terms')">Terms of Use</button>
+          <button class="footer-link" onclick="showPage('terms')">Legal Disclaimer</button>
+        </div>
+        <div class="footer-copy">© 2026 NyaySetu · Not a substitute for legal advice</div>
       </div>
     </div>
-    <div class="footer-copy">© 2026 NyaySetu · Not a substitute for legal advice</div>
   </footer>
 </div>
 
